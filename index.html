@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaysha Shaikh, full-stack developer</title>
+<meta name="description" content="Aaysha Shaikh is a full-stack developer: React and TypeScript on the front, Java, Spring Boot and Kafka behind it, with AI features built on Spring AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1a2b;        /* page background: deep harbour blue */
+    --deck: #17243a;       /* raised surfaces */
+    --rule: #2a3a55;       /* lines and borders */
+    --text: #e8ecf2;
+    --muted: #9aa8bd;
+    --amber: #f2b84b;      /* the one accent: links, focus, the live event */
+    --ok: #6fd3c4;         /* success states inside the event log only */
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font: 400 1.0625rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--amber); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* top bar */
+  header.bar { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+  .mark { font: 700 1.05rem "Bricolage Grotesque", sans-serif; color: var(--text); text-decoration: none; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding: 56px 0 96px; }
+  h1 {
+    font: 700 clamp(2.6rem, 6vw, 4.2rem)/1.02 "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.02em; margin: 0 0 22px;
+  }
+  .lede { color: var(--muted); font-size: 1.15rem; max-width: 34ch; margin: 0 0 30px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px; text-decoration: none;
+    font-weight: 600; font-size: .98rem;
+  }
+  .btn.primary { background: var(--amber); color: #1b1405; }
+  .btn.quiet { border: 1px solid var(--rule); color: var(--text); }
+  .btn.quiet:hover { border-color: var(--muted); }
+
+  /* the memorable thing: one product card fed by the event stream */
+  .demo { margin: 0; background: var(--deck); border: 1px solid var(--rule); border-radius: 16px; padding: 18px; }
+  .card { background: var(--ink); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+  .live { display: inline-flex; align-items: center; gap: 8px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  .price { color: var(--text); font-weight: 600; }
+  .pname { font: 600 1.2rem/1.3 "Bricolage Grotesque", sans-serif; margin: 10px 0 2px; }
+  .stock { margin: 0 0 12px; color: var(--muted); }
+  .stock #left { font: 700 2.2rem/1 "Bricolage Grotesque", sans-serif; color: var(--amber); }
+  .sold #left { color: var(--muted); }
+  .bar-track { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+  .bar-fill { height: 100%; width: 30%; background: var(--amber); transition: width .5s ease; }
+  .log { list-style: none; margin: 16px 0 0; padding: 0 4px; font: 400 .85rem/1.95 "IBM Plex Mono", ui-monospace, monospace; }
+  .log li { display: grid; grid-template-columns: 1.3em 10.5em 1fr; gap: 6px; }
+  .log .dot { color: var(--ok); }
+  .log .note { color: var(--muted); }
+  .demo figcaption { margin: 12px 4px 0; padding-top: 10px; border-top: 1px dashed var(--rule); color: var(--muted); font-size: .82rem; }
+  .js .log li { opacity: .25; transition: opacity .3s; }
+  .js .log li.on { opacity: 1; }
+
+  /* sections */
+  section { padding: 72px 0; border-top: 1px solid var(--rule); }
+  h2 { font: 700 1.9rem/1.15 "Bricolage Grotesque", sans-serif; letter-spacing: -0.01em; margin: 0 0 28px; }
+  h3 { font: 600 1.15rem/1.35 "IBM Plex Sans", sans-serif; margin: 0 0 6px; }
+  p { max-width: var(--measure); margin: 0 0 16px; }
+  .muted { color: var(--muted); }
+
+  .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; }
+  .about h2 { margin: 0; }
+
+  /* project */
+  .project-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; margin-bottom: 18px; }
+  .project-top h3 { font: 700 1.6rem "Bricolage Grotesque", sans-serif; margin: 0; }
+  .results { margin: 28px 0 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .results div { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .results strong { display: block; font: 700 1.35rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--text); }
+  .results span { color: var(--muted); font-size: .95rem; }
+  .stack { color: var(--muted); font-size: .95rem; max-width: var(--measure); }
+
+  /* experience: a real timeline, newest first */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: 11rem 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .timeline > li:last-child { border-bottom: 0; }
+  .when { color: var(--muted); font-size: .95rem; padding-top: 2px; }
+  .timeline ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+  .timeline ul li { margin: 4px 0; max-width: var(--measure); }
+  .org { color: var(--muted); margin: 0; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 11rem 1fr; gap: 14px 24px; margin: 0; }
+  .skills dt { color: var(--muted); }
+  .skills dd { margin: 0; }
+
+  /* contact */
+  .contact { padding-bottom: 96px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 64px; }
+    .about, .timeline > li, .skills { grid-template-columns: 1fr; gap: 8px; }
+    .about { gap: 18px; }
+    .results { grid-template-columns: 1fr; }
+    nav a { margin-left: 14px; }
+    nav a.hide-sm { display: none; }
+    .log li { grid-template-columns: 1.3em 1fr; }
+    .log .note { grid-column: 2; margin-top: -8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="#top">Aaysha Shaikh</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience" class="hide-sm">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>I build web apps that stay right from the database to the screen.</h1>
+        <p class="lede">Full-stack developer. React and TypeScript in the browser, Java, Spring Boot and Kafka behind it, and AI features with Spring AI. I build interfaces people can trust and the systems that keep them accurate.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See FlashCart</a>
+          <a class="btn quiet" href="mailto:aayshashaikh48@gmail.com">Email me</a>
+        </div>
+      </div>
+
+      <figure class="demo" aria-label="A FlashCart product card updating live while orders flow through the backend">
+        <div class="card">
+          <div class="card-top"><span class="live"><span class="pulse"></span>Live stock</span><span class="price">₹499</span></div>
+          <p class="pname">Wireless earbuds</p>
+          <p class="stock"><span id="left">3</span> <span id="left-word">left</span></p>
+          <div class="bar-track"><div class="bar-fill" id="fill"></div></div>
+        </div>
+        <ol class="log">
+          <li><span class="dot">●</span><span class="ev">order.placed</span><span class="note">+ outbox row</span></li>
+          <li><span class="dot">●</span><span class="ev">stock.reserved</span><span class="note">version checked</span></li>
+          <li><span class="dot">●</span><span class="ev">payment.completed</span><span class="note">charged once</span></li>
+          <li><span class="dot">●</span><span class="ev">stock.changed</span><span class="note">pushed to the card above</span></li>
+        </ol>
+        <figcaption>The card is React. Each line below it is a Kafka event from the Spring Boot services.</figcaption>
+      </figure>
+    </div>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div>
+        <p>I've spent the last two years at Webearn Solution in Noida, building Spring Boot microservices and REST APIs for e-commerce clients in India and the US.</p>
+        <p>Before that I taught Aptitude and Reasoning to civil-services candidates for three years. It taught me to break hard problems into small steps and to explain them clearly, which I now do with code reviews and design notes.</p>
+        <p>Outside work I build complete products end to end: a React storefront and admin dashboard on the front, and behind them distributed transactions, real-time updates, retrieval-augmented AI and autoscaling on Kubernetes.</p>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Featured project</h2>
+      <div class="project-top">
+        <h3>FlashCart</h3>
+        <a href="https://github.com/aaysha-s/flashcart">Code and write-up on GitHub</a>
+      </div>
+      <p>A flash-sale platform where hundreds of shoppers race for a few units. A React and TypeScript storefront shows stock changing live, with a cart, order history, an admin dashboard and an AI assistant. Behind it, seven Spring Boot services coordinate each order through a Kafka saga, and a document Q&amp;A service answers policy questions from PDF and Word files with citations.</p>
+
+      <div class="results">
+        <div><strong>0 oversold</strong><span>300 concurrent orders for 50 units on AWS: exactly 50 confirmed</span></div>
+        <div><strong>39 ms p95</strong><span>stock change to screen, with 500 live viewers</span></div>
+        <div><strong>1 → 3 pods</strong><span>Kubernetes autoscaling on EKS, 0 failed requests out of 7,203</span></div>
+        <div><strong>11 / 11</strong><span>correct answers from the document Q&amp;A, plus 3 / 3 correct refusals</span></div>
+        <div><strong>100 / 100</strong><span>Lighthouse on desktop: performance, accessibility, best practices, SEO</span></div>
+        <div><strong>78 kB</strong><span>the whole storefront, gzipped, with no UI library</span></div>
+      </div>
+
+      <p class="stack">React 19, TypeScript, Java 21, Spring Boot 4, Apache Kafka, PostgreSQL with pgvector, Redis, Spring AI with Gemini, Docker, Kubernetes, Terraform, AWS ECS and EKS, GitHub Actions.</p>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">2024 – present</span>
+          <div>
+            <h3>Java Developer</h3>
+            <p class="org">Webearn Solution, Noida</p>
+            <ul>
+              <li>Backend modules in Spring Boot, Hibernate and MySQL for an educational publisher's online bookstore.</li>
+              <li>Spring Boot microservices for inventory, orders and parts management on a US auto-parts platform, including a faster vehicle search with server-side pagination.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="when">2021 – 2024</span>
+          <div>
+            <h3>Lecturer, Aptitude and Reasoning</h3>
+            <p class="org">Kautilya IAS Academy, Pune</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">2015</span>
+          <div>
+            <h3>B.E., Computer Science and Engineering</h3>
+            <p class="org">Jawaharlal Darda Institute of Engineering and Technology, Yavatmal</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        <dt>Frontend</dt><dd>React, TypeScript, Vite, HTML, CSS, accessibility (WCAG AA), WebSocket clients</dd>
+        <dt>Backend</dt><dd>Java, Spring Boot, Spring Data JPA, Hibernate, Spring Security, Spring Cloud Gateway</dd>
+        <dt>Messaging and data</dt><dd>Apache Kafka, PostgreSQL, MySQL, Redis, Flyway</dd>
+        <dt>AI</dt><dd>Spring AI, retrieval-augmented generation, pgvector, tool calling</dd>
+        <dt>Cloud and delivery</dt><dd>Docker, Kubernetes, Terraform, AWS, GitHub Actions</dd>
+        <dt>Testing</dt><dd>JUnit 5, Mockito, Testcontainers, k6 load testing</dd>
+      </dl>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>I'm open to full-stack, Java backend and Java + AI roles. The quickest way to reach me is email.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:aayshashaikh48@gmail.com">aayshashaikh48@gmail.com</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/aaysha-shaikh-634575445/">LinkedIn</a>
+        <a class="btn quiet" href="https://github.com/aaysha-s">GitHub</a>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>
+  <div class="wrap">Aaysha Shaikh, Noida</div>
+</footer>
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js');
+    var steps = document.querySelectorAll('.log li');
+    var left = document.getElementById('left'), word = document.getElementById('left-word');
+    var fill = document.getElementById('fill'), card = document.querySelector('.card');
+    var stock = 3, i = 0;
+    function tick() {
+      steps[i].classList.add('on');
+      if (i === steps.length - 1) {
+        stock -= 1;
+        left.textContent = stock === 0 ? '' : stock;
+        word.textContent = stock === 0 ? 'Sold out' : 'left';
+        fill.style.width = (stock * 10) + '%';
+        if (stock === 0) { card.classList.add('sold'); return; }
+        setTimeout(function () { steps.forEach(function (s) { s.classList.remove('on'); }); i = 0; tick(); }, 900);
+        return;
+      }
+      i += 1; setTimeout(tick, 600);
+    }
+    setTimeout(tick, 500);
+  })();
+</script>
+</body>
+</html>
