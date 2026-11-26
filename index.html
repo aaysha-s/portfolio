@@ -94,6 +94,8 @@
   .results div { padding: 16px 0; border-bottom: 1px solid var(--rule); }
   .results strong { display: block; font: 700 1.35rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--text); }
   .results span { color: var(--muted); font-size: .95rem; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .try-note { font-size: .95rem; margin-top: -4px; }
   .stack { color: var(--muted); font-size: .95rem; max-width: var(--measure); }
 
   /* experience: a real timeline, newest first */
@@ -144,7 +146,7 @@
         <h1>I build web apps that stay right from the database to the screen.</h1>
         <p class="lede">Full-stack developer. React and TypeScript in the browser, Java, Spring Boot and Kafka behind it, and AI features with Spring AI. I build interfaces people can trust and the systems that keep them accurate.</p>
         <div class="actions">
-          <a class="btn primary" href="#work">See FlashCart</a>
+          <a class="btn primary" href="https://flashcart.aaysha.online" target="_blank" rel="noopener">Try FlashCart live</a>
           <a class="btn quiet" href="mailto:aayshashaikh48@gmail.com">Email me</a>
         </div>
       </div>
@@ -179,8 +181,12 @@
       <h2 id="work-h">Featured project</h2>
       <div class="project-top">
         <h3>FlashCart</h3>
-        <a href="https://github.com/aaysha-s/flashcart">Code and write-up on GitHub</a>
+        <div class="project-links">
+          <a class="btn primary" href="https://flashcart.aaysha.online" target="_blank" rel="noopener">Try it live</a>
+          <a class="btn quiet" href="https://github.com/aaysha-s/flashcart">Code on GitHub</a>
+        </div>
       </div>
+      <p class="muted try-note">The live demo runs on my own cloud server. Create a free account to join a flash sale; payments are simulated.</p>
       <p>A flash-sale platform where hundreds of shoppers race for a few units. A React and TypeScript storefront shows stock changing live, with a cart, order history, an admin dashboard and an AI assistant. Behind it, seven Spring Boot services coordinate each order through a Kafka saga, and a document Q&amp;A service answers policy questions from PDF and Word files with citations.</p>
 
       <div class="results">
